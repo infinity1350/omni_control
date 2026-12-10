@@ -52,11 +52,11 @@ namespace omni_control
         return (a.x() * b.y() - a.y() * b.x());
     }
 
-    Twist2D Kinematics::computeTwist(const WheelState & ws)
+    const Twist2D Kinematics::computeTwist(const WheelState & ws) const
     { 
         Eigen::VectorXd twist_v = jacobian_.colPivHouseholderQr().solve(ws.speeds);
         Twist2D twist;
-        return twist{v[0], v[1], v[2]};
+        return twist{twist_v[0], twist_v[1], twist_v[2]}; 
     }
 
 }
